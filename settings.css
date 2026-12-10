@@ -1,0 +1,386 @@
+/* =========================================
+   MOMO MONEY
+   Premium Settings Collection
+   ========================================= */
+
+.settings-introduction {
+    text-align: center;
+    padding: 22px 10px 28px;
+}
+
+.settings-ribbon {
+    display: inline-block;
+    padding: 7px 15px;
+    border: 1px solid #ddbed0;
+    border-radius: 30px;
+    background: #fff7fb;
+    color: #a56586;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.settings-introduction h2 {
+    font-family: Baskerville, Georgia, serif;
+    font-style: italic;
+    font-size: 34px;
+    font-weight: 400;
+    color: #a65b82;
+    margin: 16px 0 5px;
+}
+
+.settings-introduction p {
+    font-size: 12px;
+    color: #98788b;
+}
+
+.settings-section-title {
+    font-family: Baskerville, Georgia, serif;
+    font-style: italic;
+    font-size: 24px;
+    color: #9e5e80;
+    margin-bottom: 14px;
+}
+
+.settings-description {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #98788b;
+    margin-bottom: 18px;
+}
+
+.settings-subheading {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #a66b8b;
+    margin: 22px 0 12px;
+}
+
+/* Satin card collection */
+
+.settings-rose {
+    background: linear-gradient(
+        145deg, #fffafd, #f8dce9
+    );
+}
+
+.settings-champagne {
+    background: linear-gradient(
+        145deg, #fffdf8, #f4e8d5
+    );
+}
+
+.settings-blue {
+    background: linear-gradient(
+        145deg, #fcfdff, #e3e9f6
+    );
+}
+
+.settings-lavender {
+    background: linear-gradient(
+        145deg, #fffaff, #eee1f5
+    );
+}
+
+.settings-peach {
+    background: linear-gradient(
+        145deg, #fffaf7, #f8e1d7
+    );
+}
+
+.settings-pearl {
+    background: linear-gradient(
+        145deg, #ffffff, #fcf1f7
+    );
+}
+
+/* Price tables */
+
+.settings-price-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(65px, 0.8fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+    gap: 9px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.settings-price-grid > span {
+    font-size: 11px;
+    color: #94677e;
+}
+
+.settings-price-grid input {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #e2c9d6;
+    border-radius: 12px;
+    color: #744761;
+}
+
+.settings-price-grid input:focus {
+    outline: 2px solid #e8a3c5;
+    outline-offset: 2px;
+}
+
+/* Discount entries */
+
+.settings-discount-entry {
+    padding: 17px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid #e3cce8;
+}
+
+.settings-discount-entry strong {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #f4d3e5;
+    color: #ac5e86;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.settings-discount-entry p {
+    font-size: 12px;
+    color: #8c7187;
+    margin: 12px 0;
+}
+
+.settings-delete-button {
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid #e5c3d2;
+    border-radius: 12px;
+    background: #fff8fc;
+    color: #ac6688;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Historical pricing */
+
+.settings-version-entry {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid #ead1c6;
+    border-radius: 15px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.settings-version-entry strong {
+    color: #a86f79;
+    font-size: 13px;
+}
+
+.settings-version-entry p {
+    font-size: 12px;
+    color: #98788b;
+    line-height: 1.6;
+}
+
+.settings-version-entry button {
+    margin-top: 8px;
+}
+
+/* Privacy information */
+
+.settings-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eadbe4;
+    font-size: 12px;
+}
+
+.settings-info-row:last-child {
+    border-bottom: none;
+}
+
+.settings-info-row strong {
+    font-size: 11px;
+    color: #9d7190;
+    text-align: right;
+}
+
+/* Settings forms */
+
+#financial-settings-form input,
+#settings-discount-form input {
+    font-size: 16px;
+}
+
+#settings-discount-form {
+    margin-top: 25px;
+}
+
+#settings-discount-form button {
+    margin-top: 16px;
+}
+
+#settings-save-status,
+#discount-status {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #a56586;
+}
+
+#financial-settings-form button:disabled,
+#settings-discount-form button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+@media (max-width: 360px) {
+
+    .settings-price-grid {
+        gap: 6px;
+    }
+
+    .settings-price-grid input {
+        padding: 10px 4px;
+    }
+
+    .settings-section-title {
+        font-size: 22px;
+    }
+
+}
+
+/* Premium settings redesign */
+
+#settings {
+    padding-bottom: 110px;
+}
+
+#settings .settings-introduction {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#settings .settings-rose,
+#settings .settings-champagne,
+#settings .settings-blue,
+#settings .settings-lavender,
+#settings .settings-peach,
+#settings .settings-pearl {
+
+    padding: 24px 20px;
+    margin: 0 0 20px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+
+    box-shadow:
+        0 6px 20px rgba(116, 71, 97, 0.07),
+        inset 0 1px 3px rgba(255, 255, 255, 0.95);
+}
+
+#settings .settings-rose {
+    background: linear-gradient(
+        145deg, #fffafd, #f4dce9
+    );
+}
+
+#settings .settings-champagne {
+    background: linear-gradient(
+        145deg, #fffdf8, #f2e5cc
+    );
+}
+
+#settings .settings-blue {
+    background: linear-gradient(
+        145deg, #f8fcff, #e0edf6
+    );
+}
+
+#settings .settings-lavender {
+    background: linear-gradient(
+        145deg, #fdfaff, #eae0f4
+    );
+}
+
+#settings .settings-peach {
+    background: linear-gradient(
+        145deg, #fffaf6, #f7e0d8
+    );
+}
+
+#settings .settings-pearl {
+    background: linear-gradient(
+        145deg, #ffffff, #f8eef3
+    );
+}
+
+#settings .settings-section-title {
+    font-family: Baskerville, Georgia, serif;
+    font-style: italic;
+    font-size: 25px;
+    font-weight: 400;
+    color: #a75a83;
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(181, 106, 145, 0.16);
+}
+
+#settings .settings-description {
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 0 18px;
+    color: #916d83;
+}
+
+#settings .settings-subheading {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin: 24px 0 14px;
+    color: #a75a83;
+}
+
+#settings .settings-price-grid {
+    gap: 10px;
+    align-items: center;
+}
+
+#settings input,
+#settings select {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 14px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #e5c5d7;
+
+    box-shadow:
+        inset 0 2px 4px rgba(116, 71, 97, 0.025);
+}
+
+#settings input:focus,
+#settings select:focus {
+    outline: none;
+    border-color: #cc8eaf;
+    box-shadow: 0 0 0 3px rgba(232, 138, 181, 0.12);
+}
+
+#settings .settings-version-entry,
+#settings .settings-discount-entry {
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(181, 106, 145, 0.15);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 10px;
+}

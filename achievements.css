@@ -1,0 +1,288 @@
+/* PURIKURA STICKER ALBUM */
+
+.sticker-book-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: left;
+    color: #a45d84;
+    border: 2px solid white;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg, #fff9fc, #f5d6e8, #fff0db
+    );
+    box-shadow: 0 5px 15px #b56a9120;
+    cursor: pointer;
+}
+
+.album-icon {
+    font-size: 38px;
+}
+
+.sticker-book-button strong {
+    display: block;
+    font-family: Baskerville, Georgia, serif;
+    font-style: italic;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+.sticker-book-button small,
+#sticker-book-count {
+    display: block;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.album-arrow {
+    font-size: 18px;
+}
+
+.album-back {
+    background: transparent;
+    border: none;
+    color: #b56a91;
+    padding: 12px 0;
+    cursor: pointer;
+}
+
+.album-heading {
+    text-align: center;
+    padding: 24px 0;
+}
+
+.album-heading h1 {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    font-style: italic;
+    color: #b56a91;
+    margin: 12px 0;
+}
+
+.album-heading p {
+    color: #b56a91;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.album-decoration {
+    color: #d8bd98;
+    font-size: 24px;
+    letter-spacing: 6px;
+}
+
+.album-ribbon {
+    display: inline-block;
+    padding: 7px 20px;
+    border: 1px solid #e1bfd0;
+    border-radius: 30px;
+    background: #fff9fc;
+    color: #b56a91;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.album-completion {
+    text-align: center;
+    background: linear-gradient(
+        135deg, #fffafd, #f6dce9
+    );
+    border: 2px solid white;
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.album-completion-title {
+    font-family: Baskerville, Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+}
+
+#album-count {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 36px;
+    color: #b56a91;
+    margin: 10px 0;
+}
+
+.album-progress-track {
+    height: 12px;
+    border-radius: 20px;
+    background: #ffffffbb;
+    overflow: hidden;
+}
+
+#album-progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg, #efb0cf, #d98ab5, #e7c89e
+    );
+    transition: width 0.6s ease;
+}
+
+.album-completion p {
+    font-size: 11px;
+    margin-top: 14px;
+}
+
+#achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.achievement-sticker {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 18px 10px;
+    border: 3px solid white;
+    border-radius: 22px;
+    box-shadow:
+        0 4px 10px #b56a9120,
+        inset 0 0 15px #ffffffaa;
+}
+
+.achievement-sticker.common {
+    background: linear-gradient(
+        145deg, #fffafd, #f4cfe2, #fff8fc
+    );
+}
+
+.achievement-sticker.rare {
+    background: linear-gradient(
+        145deg, #fffaff, #e2d3f5, #f8d9e9
+    );
+    border-color: #d9c5ed;
+}
+
+.achievement-sticker.super-rare {
+    background: linear-gradient(
+        145deg, #fff9e9, #efd4a4, #fff6e8
+    );
+    border-color: #dfc08c;
+}
+
+.achievement-sticker.legendary {
+    background: linear-gradient(
+        135deg,
+        #f6d1e5,
+        #e1d8fa,
+        #d5eee9,
+        #fff0c8,
+        #f6d1e5
+    );
+    border-color: #e2c4a5;
+}
+
+.sticker-rarity {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #916d83;
+}
+
+.sticker-sparkles {
+    font-size: 13px;
+    color: #b99072;
+    margin-top: 12px;
+}
+
+.achievement-icon {
+    font-size: 54px;
+    margin: 12px 0;
+    filter: drop-shadow(2px 4px 2px #b56a9133);
+}
+
+.achievement-name {
+    font-family: Baskerville, Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    color: #925173;
+}
+
+.achievement-japanese {
+    font-size: 10px;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.achievement-description {
+    font-size: 10px;
+    line-height: 1.5;
+    min-height: 36px;
+    margin: 12px 0;
+}
+
+.collected-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    background: #ffffffaa;
+    border-radius: 20px;
+    padding: 8px 4px;
+    color: #b56a91;
+}
+
+.achievement-sticker.locked {
+    background: linear-gradient(
+        145deg, #f9f5f7, #e9e1e7
+    );
+    border-color: #f8f5f7;
+}
+
+.locked .achievement-icon {
+    filter: grayscale(1);
+    opacity: 0.25;
+}
+
+.locked .sticker-sparkles {
+    opacity: 0.3;
+}
+
+.achievement-progress {
+    height: 6px;
+    background: #ffffffaa;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.achievement-progress div {
+    height: 100%;
+    background: linear-gradient(
+        90deg, #e4b3cd, #c995b5
+    );
+    border-radius: 10px;
+}
+
+.locked-label {
+    font-size: 10px;
+    margin-top: 8px;
+    color: #916d83;
+}
+
+.album-footer {
+    text-align: center;
+    padding: 30px 0;
+    color: #b56a91;
+    font-family: Baskerville, Georgia, serif;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+#achievements {
+    padding-bottom: 110px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #album-progress-fill {
+        transition: none;
+    }
+}

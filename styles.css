@@ -1,0 +1,1104 @@
+/* =========================================
+   MOMO MONEY
+   Premium Heisei Purikura
+   ========================================= */
+
+:root {
+    --pink: #e88ab5;
+    --hot-pink: #c95189;
+    --rose: #b56a91;
+    --champagne: #d8bd98;
+    --pearl: #fffafc;
+    --text: #744761;
+    --muted: #916d83;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Hiragino Sans", sans-serif;
+    color: var(--text);
+    background-color: #fff5fa;
+
+    background-image:
+        radial-gradient(ellipse at 15% 10%,
+            #f6d9f1, transparent 45%),
+        radial-gradient(ellipse at 90% 50%,
+            #f9dce8, transparent 50%),
+        linear-gradient(90deg,
+            #e7a6c512 50%, transparent 50%),
+        linear-gradient(
+            #e7a6c512 50%, transparent 50%);
+
+    background-size:
+        100% 100%, 100% 100%,
+        30px 30px, 30px 30px;
+
+    min-height: 100vh;
+    padding-bottom: 125px;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #b9548a;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* HEADER */
+
+.app-header {
+    position: relative;
+    text-align: center;
+    padding: calc(15px + env(safe-area-inset-top))
+             15px 20px;
+
+    background:
+        radial-gradient(ellipse at top left,
+            #ffffffdd, transparent 60%),
+        linear-gradient(125deg,
+            #f7d3e7, #fff3f9 40%,
+            #eab8d9 75%, #fbe8f2);
+
+    border-bottom: 1px solid #d8b798;
+    box-shadow: 0 5px 25px #b76a9520;
+}
+
+.app-header h1 {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 46px;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+    margin: 0 0 5px;
+    color: #b64d83;
+    text-shadow: 0 1px white,
+                 0 3px 10px #c76a9d30;
+}
+
+.app-header::before,
+.app-header::after {
+    content: "✧";
+    position: absolute;
+    color: white;
+    text-shadow: 0 0 12px white;
+    animation: shimmer 4s infinite alternate;
+}
+
+.app-header::before {
+    left: 12%;
+    top: 35%;
+    font-size: 35px;
+}
+
+.app-header::after {
+    right: 12%;
+    top: 55%;
+    font-size: 24px;
+}
+
+.brand-ribbon {
+    font-size: 30px;
+    color: #c47ca4;
+    line-height: 1;
+    text-shadow: 1px 2px white;
+}
+
+.header-decoration {
+    color: #b990aa;
+    font-size: 12px;
+    letter-spacing: 7px;
+    margin: 7px 0;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #93617f;
+}
+
+
+/* LAYOUT */
+
+main {
+    max-width: 500px;
+    margin: auto;
+    padding: 20px 18px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: appear 0.3s ease;
+}
+
+.page-heading {
+    text-align: center;
+    margin: 10px 0 25px;
+}
+
+.page-heading h2 {
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    margin: 12px 0;
+    color: #b65e8d;
+}
+
+.page-heading p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.mini-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #a77b95;
+    margin-bottom: 12px;
+}
+
+
+/* STICKER PANELS */
+
+.sticker {
+    position: relative;
+    background: linear-gradient(
+        145deg, white, #fff6fb);
+
+    border: 1px solid #dfb8ce;
+    border-radius: 22px;
+    padding: 23px 18px;
+    margin-bottom: 20px;
+    text-align: center;
+
+    box-shadow:
+        0 5px 18px #bd7ca217,
+        inset 0 0 0 4px white;
+}
+
+.sticker::before,
+.sticker::after {
+    content: "✧";
+    position: absolute;
+    color: #d6a4bf;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.sticker::before {
+    top: 8px;
+    left: 12px;
+}
+
+.sticker::after {
+    bottom: 8px;
+    right: 12px;
+}
+
+.sticker h3 {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin: 12px 0 20px;
+}
+
+.sticker p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.sticker small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.large-decoration {
+    font-size: 45px;
+    color: #d69cbd;
+}
+
+.welcome h2 {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 29px;
+    font-style: italic;
+    font-weight: 500;
+    color: #b95c8b;
+    margin: 0;
+}
+
+.welcome p {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+
+/* FINANCIAL CARDS */
+
+.financial-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid white;
+    border-radius: 22px;
+    padding: 22px 10px;
+    margin-bottom: 18px;
+    text-align: center;
+
+    box-shadow:
+        0 6px 18px #9b62891c,
+        inset 0 0 0 3px #ffffff55;
+}
+
+.financial-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        135deg, #ffffff66,
+        transparent 45%,
+        #ffffff33 75%, transparent);
+}
+
+.financial-card::after {
+    content: "✧";
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    font-size: 18px;
+    color: white;
+    text-shadow: 0 0 6px white;
+}
+
+.financial-card span {
+    position: relative;
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.financial-card .english-label {
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.financial-card h2 {
+    position: relative;
+    font-family: Baskerville, Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+    font-variant-numeric: lining-nums;
+    margin: 12px 0 3px;
+    overflow-wrap: anywhere;
+}
+
+.financial-card small {
+    position: relative;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #986783;
+}
+
+.financial-card.pink h2 {
+    font-size: 42px;
+}
+
+.card-symbol {
+    position: relative;
+    font-size: 23px;
+    color: #a77b95;
+    margin-bottom: 8px;
+    text-shadow: 0 1px white;
+}
+
+.pink {
+    background: linear-gradient(
+        135deg, #fff0f7, #efb5d3, #f9d8e8);
+}
+
+.lavender {
+    background: linear-gradient(
+        135deg, #faf3ff, #e0c8ed, #eee0f7);
+}
+
+.blue {
+    background: linear-gradient(
+        135deg, #f6fcff, #cce1f1, #e3f1fa);
+}
+
+.yellow {
+    background: linear-gradient(
+        135deg, #fffdf4, #f0dfba, #fff2d9);
+}
+
+.mint {
+    background: linear-gradient(
+        135deg, #f6fff9, #cce6d7, #e1f4e9);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.card-grid .financial-card {
+    margin-bottom: 0;
+}
+
+
+/* TAX PROGRESS */
+
+.progress-track {
+    position: relative;
+    background: #f5e5ed;
+    height: 17px;
+    border: 1px solid #dbb6ca;
+    border-radius: 20px;
+    margin: 0 12px;
+    box-shadow: inset 0 2px 5px #9e64831a;
+}
+
+#tax-progress {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg, #e6a4c6, #f0c4dc, #d4b8e8);
+    transition: width 0.5s;
+}
+
+#peach-marker {
+    position: absolute;
+    left: 0%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    transition: left 0.5s;
+}
+
+#tax-progress-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+
+/* ACHIEVEMENTS */
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.achievement-grid strong {
+    display: block;
+    font-family: Baskerville, Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #b95c8b;
+}
+
+.achievement-grid small {
+    display: block;
+    margin-top: 6px;
+}
+
+
+/* INPUTS */
+
+.form-card {
+    text-align: left;
+}
+
+.form-card h3,
+.form-card .mini-label {
+    text-align: center;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 16px 0 8px;
+    color: #875570;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #dcb8ce;
+    border-radius: 13px;
+    background: #fffafd;
+    color: var(--text);
+    font-size: 16px;
+}
+
+input[type="date"] {
+    display: block;
+    max-width: 100%;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.day-badge {
+    text-align: center;
+    background: #f8e3f0;
+    border: 1px solid #e8c7db;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 9px;
+    margin-top: 14px;
+}
+
+.rental-preview {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #a06a8b;
+}
+
+
+/* APPOINTMENT COUNTERS */
+
+.direct-panel {
+    background: linear-gradient(
+        145deg, white, #fff0f8);
+}
+
+.app-panel {
+    background: linear-gradient(
+        145deg, white, #f5edff);
+}
+
+.counter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px dashed #e6c7da;
+    text-align: left;
+}
+
+.counter-row:last-child {
+    border-bottom: none;
+}
+
+.counter-description strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.counter-description small {
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.counter-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.counter-button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #d4a4c1;
+    border-radius: 50%;
+    font-size: 24px;
+    color: #a84e82;
+
+    background: linear-gradient(
+        white, #f6d5e8 48%,
+        #eab2d1 50%, #f4d3e5);
+
+    box-shadow:
+        0 3px 0 #d1a2bd,
+        inset 0 1px white;
+}
+
+.app-panel .counter-button {
+    border-color: #c8b3df;
+
+    background: linear-gradient(
+        white, #eee0fa 48%,
+        #d7bce9 50%, #e9d8f5);
+
+    box-shadow:
+        0 3px 0 #bda6d0,
+        inset 0 1px white;
+}
+
+.counter-button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.counter-value {
+    min-width: 25px;
+    text-align: center;
+    font-family: Baskerville, Georgia, serif;
+    font-size: 27px;
+    font-variant-numeric: lining-nums;
+}
+
+
+/* FINANCIAL SUMMARY */
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0dce8;
+    text-align: left;
+    font-size: 12px;
+}
+
+.summary-row span {
+    flex: 1;
+}
+
+.summary-row strong {
+    text-align: right;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-row.emphasis {
+    color: #b65087;
+    font-weight: 600;
+    border-bottom: 2px solid #e6b8d3;
+}
+
+.status-message {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #a34d7c;
+}
+
+
+/* BUTTONS */
+
+.big-button {
+    width: 100%;
+    min-height: 55px;
+    padding: 19px;
+    border: 1px solid #cf9bb9;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        #fff3fa, #eab0d0 48%,
+        #d88ab5 50%, #e6a7c9);
+
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-shadow: 0 1px 2px #a34d7c;
+
+    box-shadow:
+        0 4px 0 #bf86a6,
+        0 7px 18px #a95f8a30,
+        inset 0 1px 1px white;
+}
+
+.big-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #bf86a6;
+}
+
+.secondary-button {
+    min-height: 44px;
+    padding: 10px 18px;
+    margin-top: 12px;
+    border: 1px solid #dfb8ce;
+    border-radius: 20px;
+    background: #fff9fc;
+    color: #9b6586;
+    font-size: 12px;
+}
+
+#reset-workday {
+    display: block;
+    margin: 18px auto;
+}
+
+
+/* HISTORY DIARY */
+
+.history-entry {
+    text-align: left;
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.history-date {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 23px;
+    color: #b65e8d;
+}
+
+.history-profit {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+.history-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 12px 0;
+}
+
+.history-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.history-note {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.gold-star {
+    color: #bc9752;
+    font-size: 20px;
+}
+
+
+/* CELEBRATION */
+
+.celebration-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: #a46b8d88;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    padding: 25px;
+}
+
+.celebration-card {
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    padding: 35px 22px;
+    border: 3px solid white;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg, white, #f5c6e0, #eee1fa);
+
+    box-shadow:
+        0 15px 60px #74476144,
+        inset 0 0 0 4px #ffffff88;
+
+    animation: celebrate 0.5s ease;
+}
+
+.celebration-stars {
+    font-size: 24px;
+    color: #c38eac;
+    letter-spacing: 4px;
+    animation: shimmer 1s infinite alternate;
+}
+
+.celebration-peach {
+    font-size: 60px;
+    margin: 15px 0;
+}
+
+.celebration-card h2 {
+    font-size: 25px;
+    color: #b9548a;
+}
+
+.celebration-card p {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 23px;
+    font-style: italic;
+}
+
+.celebration-amount {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 40px;
+    margin: 20px 0;
+}
+
+.celebration-card small {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+
+/* FOOTER */
+
+.footer-message {
+    text-align: center;
+    color: #a77b95;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 28px;
+}
+
+.footer-message small {
+    font-family: Baskerville, Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+}
+
+
+/* NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-around;
+
+    background: linear-gradient(
+        #fffafdee, #f2d5e7f5);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-top: 1px solid #d8bd98;
+    box-shadow: 0 -5px 20px #b77c9f12;
+    padding: 9px 5px;
+    padding-bottom: calc(
+        9px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav button {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    color: #916b83;
+    font-size: 10px;
+    min-height: 55px;
+    flex: 1;
+}
+
+.bottom-nav button span {
+    display: block;
+    font-size: 26px;
+    margin-bottom: 3px;
+}
+
+.bottom-nav button.selected {
+    color: #b9548a;
+    background: linear-gradient(white, #f8e2ef);
+    border-color: #e3bfd4;
+    box-shadow: inset 0 0 0 2px white;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    from { opacity: 0.45; }
+    to { opacity: 1; }
+}
+
+@keyframes celebrate {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 375px) {
+    main {
+        padding: 15px 12px;
+    }
+
+    .app-header h1 {
+        font-size: 40px;
+    }
+
+    .financial-card h2 {
+        font-size: 25px;
+    }
+
+    .card-grid {
+        gap: 10px;
+    }
+
+    .counter-controls {
+        gap: 6px;
+    }
+}
+
+@media (min-width: 600px) {
+    .bottom-nav {
+        max-width: 500px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 22px 22px 0 0;
+        border-left: 1px solid #e3bfd4;
+        border-right: 1px solid #e3bfd4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* TAX SAVINGS PROGRESS */
+
+#savings-progress {
+
+    height: 100%;
+
+    width: 0%;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #e8b0c9,
+        #f3d8a6,
+        #e7bd73
+    );
+
+    transition: width 0.6s ease;
+
+}
+
+#savings-marker {
+
+    position: absolute;
+
+    left: 0%;
+
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 22px;
+
+    transition: left 0.6s ease;
+
+    filter: drop-shadow(0 2px 4px #d8bd98);
+
+}
+
+#savings-progress-label {
+
+    text-align: center;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    margin-top: 15px;
+
+    letter-spacing: 0.5px;
+
+}
+
+.bottom-nav [data-page] {
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+.bottom-nav [data-page].active {
+    background: linear-gradient(
+        145deg, #fffafd, #f6dce9
+    );
+    border: 1px solid #e7bfd3;
+    border-radius: 16px;
+    color: #b65b89;
+    box-shadow:
+        inset 0 1px 2px #ffffff,
+        0 3px 8px rgba(116, 71, 97, 0.08);
+}
+
+.spending-card {
+    position: relative;
+    text-align: center;
+    padding: 26px 22px;
+    margin: 20px 0;
+    border-radius: 26px;
+    border: 2px solid #fff;
+    background: linear-gradient(
+        135deg,
+        #fff9fc,
+        #f8dce9,
+        #fff1df,
+        #f8e2ef
+    );
+    box-shadow:
+        0 6px 20px rgba(181, 106, 145, 0.12),
+        inset 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.spending-ribbon {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 30px;
+    background: #ffffffaa;
+    border: 1px solid #dfb6ca;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #b56a91;
+}
+
+.spending-card h2 {
+    font-family: Baskerville, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 29px;
+    color: #b56a91;
+    margin: 16px 0 5px;
+}
+
+.spending-amount {
+    font-family: Baskerville, Georgia, serif;
+    font-size: 40px;
+    color: #b94f85;
+    text-shadow: 1px 2px 0 #fff;
+    margin-bottom: 24px;
+}
+
+.spending-track {
+    position: relative;
+    height: 20px;
+    margin: 0 16px;
+    border-radius: 30px;
+    background: #ffffffbb;
+    border: 2px solid #fff;
+    box-shadow: inset 0 2px 5px #dfbfd0;
+}
+
+#spending-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 30px;
+    background:
+        radial-gradient(
+            circle, #ffffffdd 1px, transparent 2px
+        ) 0 0 / 14px 14px,
+        linear-gradient(
+            180deg,
+            #ffe1ee,
+            #ed94bd,
+            #d969a2
+        );
+    transition: width 0.8s ease;
+}
+
+#spending-peach {
+    position: absolute;
+    left: 0%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    filter: drop-shadow(0 2px 3px #b56a9155);
+    transition: left 0.8s ease;
+}
+
+.spending-milestones {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 16px;
+    font-size: 11px;
+    color: #916d83;
+}
+
+#spending-message {
+    font-size: 13px;
+    color: #b56a91;
+    margin: 18px 0 8px;
+}
+
+.spending-card small {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #916d83;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #spending-fill,
+    #spending-peach {
+        transition: none;
+    }
+}

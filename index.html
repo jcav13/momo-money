@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#f4d5e6">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>Momo Money ♡</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/achievements.css">
+
+</head>
+
+<body>
+
+<header class="app-header">
+
+    <div class="header-decoration">✧ ˚ ♡ ˚ ✧</div>
+    <div class="brand-ribbon">୨୧</div>
+
+    <h1>Momo Money</h1>
+
+    <div class="subtitle">もものおこづかい帳</div>
+    <div class="header-decoration">· ˚ ₊ ♡ ₊ ˚ ·</div>
+
+</header>
+
+<main>
+
+    <!-- HOME DASHBOARD -->
+
+    <section id="home" class="page active">
+
+        <div class="welcome sticker">
+
+            <div class="mini-label">♡ MY LITTLE DIARY ♡</div>
+
+            <h2>Welcome, Momo-chan!</h2>
+
+            <p>今日もおつかれさま〜！</p>
+
+            <small id="financial-year-label"></small>
+
+        </div>
+
+        <div class="financial-card pink">
+
+            <span>今年の収入 · Gross earnings</span>
+
+            <h2 id="total-earnings">$0.00</h2>
+
+            <small>♡ 小さな幸せ、大きな夢 ♡</small>
+
+        </div>
+
+        <div class="card-grid">
+
+            <div class="financial-card lavender">
+
+                <div class="card-symbol">✧</div>
+
+                <span>課税所得</span>
+                <span class="english-label">Taxable income</span>
+
+                <h2 id="taxable-income">$0.00</h2>
+
+            </div>
+
+            <div class="financial-card blue">
+
+                <div class="card-symbol">♡</div>
+
+                <span>税金</span>
+                <span class="english-label">Estimated tax owing</span>
+
+                <h2 id="tax-owing">$0.00</h2>
+
+            </div>
+
+            <div class="financial-card yellow">
+
+                <div class="card-symbol">☆</div>
+
+                <span>将来のために</span>
+                <span class="english-label">Super provision</span>
+
+                <h2 id="super-savings">$0.00</h2>
+
+            </div>
+
+            <div class="financial-card mint">
+
+                <div class="card-symbol">୨୧</div>
+
+                <span>自由に使えるお金</span>
+                <span class="english-label">After provisions</span>
+
+                <h2 id="take-home">$0.00</h2>
+
+            </div>
+
+        </div>
+
+        <div class="sticker tax-card">
+
+            <div class="mini-label">✧ MONEY JOURNEY ✧</div>
+
+            <button class="sticker-book-button" data-page="achievements">
+    <span class="album-icon">🎀</span>
+    <span>
+        <strong>My Sticker Book</strong>
+        <small>もものシール帳</small>
+        <span id="sticker-book-count">0 / 16 collected</span>
+    </span>
+    <span class="album-arrow">❯</span>
+</button>
+
+<div class="spending-card">
+
+    <div class="spending-ribbon">
+        ♡ おこづかいメーター ♡
+    </div>
+
+    <h2>Spending Money</h2>
+
+    <div id="spending-amount" class="spending-amount">
+        $0.00
+    </div>
+
+    <div class="spending-track">
+
+        <div id="spending-fill"></div>
+
+        <span id="spending-peach">🍑</span>
+
+    </div>
+
+    <div class="spending-milestones">
+
+        <span id="spending-start">$0</span>
+        <span id="spending-goal">$5,000 ☆</span>
+
+    </div>
+
+    <p id="spending-message"></p>
+
+    <small>頑張った自分へのご褒美 ♡</small>
+
+</div>
+            <h3>Next tax bracket</h3>
+
+            <div class="progress-track">
+
+                <div id="tax-progress"></div>
+                <span id="peach-marker">🍑</span>
+
+            </div>
+
+            <p id="tax-progress-label"></p>
+
+        </div>
+
+        <div class="sticker">
+
+            <div class="mini-label">♡ LITTLE ACHIEVEMENTS ♡</div>
+
+            <div class="achievement-grid">
+
+                <div>
+                    <strong id="working-days">0</strong>
+                    <small>Working days</small>
+                </div>
+
+                <div>
+                    <strong id="total-appointments">0</strong>
+                    <small>Appointments</small>
+                </div>
+
+                <div>
+                    <strong id="total-hours">0</strong>
+                    <small>Treatment hours</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="big-button" data-page="work">
+
+            ♡ LOG TODAY'S WORK ♡
+
+        </button>
+
+        <div class="footer-message">
+
+            一歩ずつ、夢に近づこう。
+
+            <br>
+
+            <small>One little step closer to your dreams.</small>
+
+        </div>
+
+    </section>
+
+
+    <!-- WORK DIARY -->
+
+    <section id="work" class="page">
+
+        <div class="page-heading">
+
+            <div class="mini-label">♡ WORK DIARY ♡</div>
+
+            <h2>お仕事</h2>
+
+            <p>Log your working day</p>
+
+        </div>
+
+        <div class="sticker form-card">
+
+            <label for="work-date">Date · 日付</label>
+
+            <input type="date" id="work-date">
+
+            <div id="day-type" class="day-badge"></div>
+
+        </div>
+
+        <div class="sticker form-card">
+
+            <div class="mini-label">♡ YOUR LITTLE STUDIO ♡</div>
+
+            <h3>Room rental</h3>
+
+            <label for="room">Room</label>
+
+            <select id="room">
+
+                <option value="none">No room rental</option>
+                <option value="1">Room 1</option>
+                <option value="2">Room 2</option>
+                <option value="3">Room 3</option>
+                <option value="4">Room 4</option>
+                <option value="5">Room 5</option>
+                <option value="6">Room 6</option>
+
+            </select>
+
+            <label for="rental">Rental duration</label>
+
+            <select id="rental">
+
+                <option value="none">No rental</option>
+                <option value="half">Half day</option>
+                <option value="full">Full day</option>
+
+            </select>
+
+            <div class="rental-preview">
+
+                Room cost
+
+                <strong id="room-cost">$0.00</strong>
+
+            </div>
+
+        </div>
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#e88ab5">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<meta name="apple-mobile-web-app-title" content="Momo Money">
+
+        <!-- DIRECT APPOINTMENTS -->
+
+        <div class="sticker appointment-panel direct-panel">
+
+            <div class="mini-label">♡ DIRECT BOOKINGS ♡</div>
+
+            <h3>Direct appointments</h3>
+
+            <div id="direct-counters"></div>
+
+        </div>
+
+
+        <!-- APP APPOINTMENTS -->
+
+        <div class="sticker appointment-panel app-panel">
+
+            <div class="mini-label">✧ APP BOOKINGS ✧</div>
+
+            <h3>App appointments</h3>
+
+            <div id="app-counters"></div>
+
+        </div>
+
+
+        <!-- EXTRA INCOME AND EXPENSES -->
+
+        <div class="sticker form-card">
+
+            <div class="mini-label">♡ LITTLE EXTRAS ♡</div>
+
+            <h3>Additional amounts</h3>
+
+            <label for="additional-income">
+
+                Tips & additional income ($)
+
+            </label>
+
+            <input type="number"
+                   id="additional-income"
+                   min="0"
+                   step="0.01"
+                   value="0"
+                   inputmode="decimal">
+
+            <label for="additional-expenses">
+
+                Other business expenses ($)
+
+            </label>
+
+            <input type="number"
+                   id="additional-expenses"
+                   min="0"
+                   step="0.01"
+                   value="0"
+                   inputmode="decimal">
+
+            <label for="work-notes">Notes · メモ</label>
+
+            <textarea id="work-notes"
+                      rows="3"
+                      maxlength="1000"
+                      placeholder="A little note about today..."></textarea>
+
+        </div>
+
+
+        <!-- LIVE CALCULATIONS -->
+
+        <div class="sticker">
+
+            <div class="mini-label">✧ TODAY'S LITTLE TREASURE ✧</div>
+
+            <h3>Today's summary</h3>
+
+            <div class="summary-row">
+
+                <span>Appointments</span>
+                <strong id="preview-appointments">0</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Treatment time</span>
+                <strong id="preview-hours">0h 0m</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Gross earnings</span>
+                <strong id="preview-gross">$0.00</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Transaction fees</span>
+                <strong id="preview-fees">$0.00</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Room rental</span>
+                <strong id="preview-rent">$0.00</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Other expenses</span>
+                <strong id="preview-expenses">$0.00</strong>
+
+            </div>
+
+            <div class="summary-row emphasis">
+
+                <span>Taxable income</span>
+                <strong id="preview-taxable">$0.00</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Tax provision</span>
+                <strong id="preview-tax">$0.00</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Super provision</span>
+                <strong id="preview-super">$0.00</strong>
+
+            </div>
+
+        </div>
+
+<div class="financial-card lavender">
+
+    <span>Amount to transfer to tax account</span>
+
+    <h2 id="preview-tax-transfer">$0.00</h2>
+
+    <small>♡ 税金貯金 ♡</small>
+
+</div>
+
+<div class="financial-card blue">
+
+    <span>Amount to transfer to super account</span>
+
+    <h2 id="preview-super-transfer">$0.00</h2>
+
+    <small>☆ 未来のために ☆</small>
+
+</div>
+
+        <div class="financial-card mint">
+
+            <span>Available after provisions</span>
+
+            <h2 id="preview-disposable">$0.00</h2>
+
+            <small>今日もよく頑張ったね！</small>
+
+        </div>
+
+        <p id="work-status" class="status-message" role="status"></p>
+
+        <button id="save-workday" class="big-button">
+
+            ♡ SAVE MY WORKING DAY ♡
+
+        </button>
+
+        <button id="reset-workday" class="secondary-button">
+
+            Clear form
+
+        </button>
+
+    </section>
+
+
+    <!-- HISTORY -->
+<section id="achievements" class="page">
+
+    <button class="album-back" data-page="home">
+        ❮ Home
+    </button>
+
+    <div class="album-heading">
+
+        <div class="album-decoration">✧ ♡ ✧</div>
+
+        <div class="album-ribbon">
+            MOMO'S COLLECTION
+        </div>
+
+        <h1>My Sticker Book</h1>
+
+        <p>もものシール帳</p>
+
+        <div class="album-decoration">⋆｡°✩</div>
+
+    </div>
+
+    <div class="album-completion">
+
+        <div class="album-completion-title">
+            Collection Progress
+        </div>
+
+        <div id="album-count">0 / 16</div>
+
+        <div class="album-progress-track">
+            <div id="album-progress-fill"></div>
+        </div>
+
+        <p>ひとつずつ、思い出を集めよう ♡</p>
+
+    </div>
+
+    <div id="achievement-grid"></div>
+
+    <div class="album-footer">
+        Every sticker tells a little story.<br>
+        これからも、ももらしく ♡
+    </div>
+
+</section>
+
+    <section id="history" class="page">
+
+        <div class="page-heading">
+
+            <div class="mini-label">♡ LITTLE MEMORIES ♡</div>
+
+            <h2>思い出</h2>
+
+            <p>Your work history</p>
+
+        </div>
+
+        <div id="history-list"></div>
+
+    </section>
+
+
+    <!-- TAX AND SUPER -->
+
+    <section id="savings" class="page">
+
+        <div class="page-heading">
+
+            <div class="mini-label">♡ FUTURE DREAMS ♡</div>
+
+            <h2>貯金</h2>
+
+            <p>Tax & superannuation</p>
+
+        </div>
+
+        <div class="financial-card lavender">
+
+            <span>課税所得 · Taxable income</span>
+
+            <h2 id="savings-taxable">$0.00</h2>
+
+        </div>
+
+        <div class="sticker">
+
+            <div class="mini-label">✧ TAX CALCULATIONS ✧</div>
+
+            <h3>Estimated tax liability</h3>
+
+            <div class="summary-row">
+
+                <span>Income tax</span>
+                <strong id="savings-income-tax">$0.00</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Medicare levy</span>
+                <strong id="savings-medicare">$0.00</strong>
+
+            </div>
+
+            <div class="summary-row emphasis">
+
+                <span>Total estimated tax</span>
+                <strong id="savings-total-tax">$0.00</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Marginal income tax rate</span>
+                <strong id="savings-marginal">0%</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Effective combined tax rate</span>
+                <strong id="savings-effective">0%</strong>
+
+            </div>
+
+        </div>
+
+      <div class="financial-card blue">
+
+    <span>貯金済み · Tax savings</span>
+
+    <h2 id="savings-provision">$0.00</h2>
+
+    <small>Actual recorded savings transfers</small>
+
+</div>
+
+<div class="financial-card pink">
+
+    <span>あと少し · Remaining to save</span>
+
+    <h2 id="savings-surplus">$0.00</h2>
+
+    <small id="tax-savings-message">
+        ♡ A little closer every day ♡
+    </small>
+
+</div>
+<div class="sticker">
+
+    <div class="mini-label">
+        ♡ ONE STEP CLOSER ♡
+    </div>
+
+    <h3>Tax savings goal</h3>
+
+    <div class="progress-track">
+
+        <div id="savings-progress"></div>
+
+        <span id="savings-marker">🌟</span>
+
+    </div>
+
+    <p id="savings-progress-label">
+        0% covered
+    </p>
+
+</div>
+
+<div class="form-card">
+
+    <div class="mini-label">
+        ♡ LITTLE SAVINGS, BIG DREAMS ♡
+    </div>
+
+    <h3>Record a tax transfer</h3>
+
+    <label for="tax-transfer-date">
+        Transfer date
+    </label>
+
+    <input
+        id="tax-transfer-date"
+        type="date"
+    >
+
+    <label for="tax-transfer-amount">
+        Amount ($)
+    </label>
+
+    <input
+        id="tax-transfer-amount"
+        type="number"
+        min="0.01"
+        step="0.01"
+        placeholder="0.00"
+    >
+
+    <label for="tax-transfer-notes">
+        Notes (optional)
+    </label>
+
+    <textarea
+        id="tax-transfer-notes"
+        placeholder="A little note..."
+    ></textarea>
+
+    <button
+        id="save-tax-transfer"
+        class="big-button"
+    >
+        ♡ Record savings ♡
+    </button>
+
+    <p
+        id="tax-transfer-status"
+        class="status-message"
+    ></p>
+
+</div>
+
+<div class="sticker">
+
+    <div class="mini-label">
+        ✧ SAVINGS DIARY ✧
+    </div>
+
+    <h3>Transfer history</h3>
+
+    <div id="tax-transfer-history">
+        No transfers recorded yet.
+    </div>
+
+</div>
+
+        <div class="financial-card yellow">
+
+            <span>Superannuation provision</span>
+
+            <h2 id="savings-super">$0.00</h2>
+
+            <small>♡ Saving for tomorrow ♡</small>
+
+        </div>
+
+        <div class="sticker">
+
+            <small>
+
+                Lets actually fucking track the amount of tax owed to avoid a scary tax return 
+
+                your kareshi loves you
+
+            </small>
+
+        </div>
+
+    </section>
+
+
+    <!-- SETTINGS -->
+
+    <section id="settings" class="page">
+
+        <div class="page-heading">
+
+            <div class="mini-label">♡ JUST FOR YOU ♡</div>
+
+            <h2>設定</h2>
+
+            <p>Settings</p>
+
+        </div>
+
+        <div class="sticker">
+
+            <h3>Financial settings</h3>
+
+            <div class="summary-row">
+
+                <span>Transaction fee</span>
+                <strong>2%</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Room rental discount</span>
+                <strong>50%</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Tax provision</span>
+                <strong>30%</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>Super provision</span>
+                <strong>11.5%</strong>
+
+            </div>
+
+            <p>
+
+                Editable financial settings will be added
+                in the next development stage.
+
+            </p>
+
+        </div>
+
+        <div class="sticker">
+
+            <div class="large-decoration">♡</div>
+
+            <h3>Your private little world</h3>
+
+            <p>Your records are stored locally on this device.</p>
+
+            <small>
+
+                Cloud storage: Disabled<br>
+                Stripe integration: Disabled<br>
+                Encrypted backups: Not yet implemented<br>
+                Offline installation: Not yet implemented
+
+            </small>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- SAVE CELEBRATION -->
+
+<div id="celebration"
+     class="celebration-overlay"
+     role="status"
+     hidden>
+
+    <div class="celebration-card">
+
+        <div class="celebration-stars">✧ ♡ ☆ ♡ ✧</div>
+
+        <div class="celebration-peach">🍑</div>
+
+        <h2>おつかれさま〜！</h2>
+
+        <p>Well done, Momo-chan!</p>
+
+        <div class="celebration-amount"
+             id="celebration-amount"></div>
+
+        <small>Your working day has been saved ♡</small>
+
+        <button id="close-celebration"
+                class="big-button">
+
+            ♡ OK ♡
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav" aria-label="Main navigation">
+
+    <button data-page="home"
+            aria-current="page">
+
+        <span>♡</span>Home
+
+    </button>
+
+    <button data-page="work">
+
+        <span>✎</span>Work
+
+    </button>
+
+    <button data-page="history">
+
+        <span>☆</span>History
+
+    </button>
+
+    <button data-page="savings">
+
+        <span>୨୧</span>Savings
+
+    </button>
+
+    <button data-page="settings">
+
+        <span>⚙</span>Settings
+
+    </button>
+
+</nav>
+
+
+<!-- APPLICATION ENGINE -->
+
+<script src="js/revenue.js"></script>
+<script src="js/tax.js"></script>
+<script src="js/database.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

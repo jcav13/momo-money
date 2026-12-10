@@ -1,0 +1,13 @@
+{
+    "id": "./",
+    "name": "Momo Money",
+    "short_name": "Momo Money",
+    "description": "Momo's personal financial diary",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#fffafc",
+    "theme_color": "#e88ab5",
+    "lang": "en-AU"
+}
